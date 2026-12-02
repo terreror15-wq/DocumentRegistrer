@@ -1,0 +1,23 @@
+@page
+@model AccesoModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+<section class="panel formulario">
+    <h1>Iniciar sesión</h1>
+    @if (Model.Error is not null)
+    {
+        <p id="error-acceso" class="error" role="alert">@Model.Error</p>
+    }
+    <form method="post" novalidate>
+        <label for="usuario">Usuario</label>
+        <input asp-for="Usuario" id="usuario" autocomplete="username">
+        <span asp-validation-for="Usuario" id="error-usuario" class="error"></span>
+
+        <label for="contrasena">Contraseña</label>
+        <input asp-for="Contrasena" id="contrasena" type="password" autocomplete="current-password">
+        <span asp-validation-for="Contrasena" id="error-contrasena" class="error"></span>
+
+        <button id="entrar">Iniciar sesión</button>
+    </form>
+</section>

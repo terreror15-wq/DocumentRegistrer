@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · Registro de documentos</title>
+    <link rel="stylesheet" href="~/css/sitio.css" asp-append-version="true">
+</head>
+<body>
+    <header class="barra">
+        <nav class="contenedor" aria-label="Navegación principal">
+            <a asp-page="/Index">Registro de documentos</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form method="post" asp-page="/Acceso" asp-page-handler="Salir" novalidate>
+                    <button id="cerrar-sesion" class="secundario">Cerrar sesión</button>
+                </form>
+            }
+        </nav>
+    </header>
+    <main class="contenedor">
+        @RenderBody()
+    </main>
+</body>
+</html>

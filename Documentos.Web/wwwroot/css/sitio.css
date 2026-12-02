@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #F6F3EE;
+    color: #2F3430;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+h1 { margin: 0 0 1rem; font: bold 2rem/1.2 Georgia, serif; }
+p { overflow-wrap: anywhere; }
+a { color: #405846; text-underline-offset: .18em; }
+.contenedor { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+.barra { background: #FFFFFF; border-bottom: 1px solid #DDD8CF; }
+.barra nav, .cabecera, .acciones, .busqueda > div {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+.barra nav, .cabecera { justify-content: space-between; }
+.barra nav { padding-block: .75rem; }
+.barra nav > a { font: bold 1.2rem Georgia, serif; }
+main { padding-block: 1.5rem; }
+.panel { padding: clamp(1rem, 4vw, 2rem); background: #FFFFFF; border: 1px solid #DDD8CF; border-radius: 4px; }
+.formulario { max-width: 34rem; margin-inline: auto; }
+.cabecera h1 { margin: 0; }
+.busqueda { margin-block: 1.25rem; }
+.busqueda input { flex: 1 1 12rem; max-width: 26rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input, select, button, .boton {
+    min-height: 2.6rem;
+    padding: .4rem .65rem;
+    border: 1px solid #DDD8CF;
+    border-radius: 4px;
+    font: inherit;
+}
+input, select { width: 100%; min-width: 0; background: #FFFFFF; color: inherit; }
+button, .boton { background: #5F7A66; border-color: #5F7A66; color: #FFFFFF; cursor: pointer; text-decoration: none; }
+button.secundario { background: #FFFFFF; color: #2F3430; border-color: #DDD8CF; }
+button.peligro { background: #A65A4E; border-color: #A65A4E; }
+:focus-visible { outline: 2px solid #405846; outline-offset: 2px; }
+.formulario label:not(:first-child), .formulario .acciones, .formulario form > button { margin-top: 1rem; }
+.error { display: block; color: #8D4138; }
+.error:empty { display: none; }
+.aviso { padding: .5rem .75rem; border-left: 3px solid #5F7A66; background: #F6F3EE; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .65rem; border-bottom: 1px solid #DDD8CF; text-align: left; }
+th { background: #F6F3EE; }
+td:first-child { min-width: 10rem; overflow-wrap: anywhere; }
+td:nth-child(3) { white-space: nowrap; }
+td.acciones { display: table-cell; white-space: nowrap; }
+td.acciones a + a { margin-left: .65rem; color: #8D4138; }
+@media (max-width: 480px) {
+    .contenedor { width: calc(100% - 1rem); }
+    main { padding-block: .75rem; }
+    h1 { font-size: 1.7rem; }
+}

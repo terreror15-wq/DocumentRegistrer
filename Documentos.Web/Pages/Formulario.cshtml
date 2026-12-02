@@ -1,0 +1,36 @@
+@page "{id:int?}"
+@model FormularioModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Editar documento" : "Registrar documento";
+}
+<section class="panel formulario">
+    <h1 id="titulo-formulario">@ViewData["Title"]</h1>
+    <form method="post" novalidate>
+        <label for="titulo">Título</label>
+        <input asp-for="Titulo" id="titulo">
+        <span asp-validation-for="Titulo" id="error-titulo" class="error"></span>
+
+        <label for="tipo">Tipo</label>
+        <select asp-for="Tipo" id="tipo">
+            <option value="">Seleccione un tipo</option>
+            @foreach (var tipo in FormularioModel.Tipos)
+            {
+                <option value="@tipo">@tipo</option>
+            }
+        </select>
+        <span asp-validation-for="Tipo" id="error-tipo" class="error"></span>
+
+        <label for="fecha">Fecha del documento</label>
+        <input asp-for="Fecha" id="fecha" type="date">
+        <span asp-validation-for="Fecha" id="error-fecha" class="error"></span>
+
+        <label for="paginas">Número de páginas</label>
+        <input asp-for="Paginas" id="paginas" type="text" inputmode="numeric">
+        <span asp-validation-for="Paginas" id="error-paginas" class="error"></span>
+
+        <div class="acciones">
+            <button id="guardar">Guardar</button>
+            <a asp-page="/Index" id="cancelar">Cancelar</a>
+        </div>
+    </form>
+</section>
