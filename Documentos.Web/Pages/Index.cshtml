@@ -1,0 +1,55 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Documentos";
+}
+<section class="panel">
+    <div class="cabecera">
+        <h1 id="lista-documentos">Documentos</h1>
+        <a asp-page="/Formulario" id="registrar" class="boton">Registrar documento</a>
+    </div>
+    @if (Model.Aviso is not null)
+    {
+        <p id="aviso" class="aviso" role="status">@Model.Aviso</p>
+    }
+    <form method="get" class="busqueda" novalidate>
+        <label for="buscar-titulo">Buscar por título</label>
+        <div>
+            <input asp-for="Buscar" id="buscar-titulo" type="search">
+            <button id="buscar">Buscar</button>
+            @if (!string.IsNullOrWhiteSpace(Model.Buscar))
+            {
+                <a asp-page="/Index" id="limpiar-busqueda">Limpiar</a>
+            }
+        </div>
+    </form>
+    @if (Model.Documentos.Count == 0)
+    {
+        <p id="sin-documentos" role="status">No se encontraron documentos</p>
+    }
+    else
+    {
+        <div class="tabla" role="region" aria-label="Lista de documentos" tabindex="0">
+            <table>
+                <thead>
+                    <tr><th scope="col">Título</th><th scope="col">Tipo</th><th scope="col">Fecha</th><th scope="col">Páginas</th><th scope="col">Acciones</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var documento in Model.Documentos)
+                    {
+                        <tr id="documento-@documento.Id">
+                            <td>@documento.Titulo</td>
+                            <td>@documento.Tipo</td>
+                            <td>@documento.Fecha.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
+                            <td>@documento.Paginas</td>
+                            <td class="acciones">
+                                <a asp-page="/Formulario" asp-route-id="@documento.Id" id="editar-@documento.Id">Editar</a>
+                                <a asp-page="/Eliminar" asp-route-id="@documento.Id" id="eliminar-@documento.Id">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model EliminarModel
+@{
+    ViewData["Title"] = "Eliminar documento";
+}
+<section class="panel formulario">
+    <h1>Eliminar documento</h1>
+    <p id="mensaje-confirmacion">¿Desea eliminar el documento <strong id="titulo-confirmacion">@Model.Documento.Titulo</strong>?</p>
+    <form method="post" asp-route-id="@Model.Documento.Id" novalidate>
+        <div class="acciones">
+            <button id="confirmar-eliminar" class="peligro">Confirmar eliminación</button>
+            <a asp-page="/Index" id="cancelar-eliminar">Cancelar</a>
+        </div>
+    </form>
+</section>
