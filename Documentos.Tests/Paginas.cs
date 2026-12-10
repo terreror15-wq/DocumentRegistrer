@@ -66,7 +66,7 @@ internal class Paginas(IWebDriver navegador, Uri urlBase, TimeSpan pausa)
 
     public void EscribirFecha(DateOnly fecha)
     {
-       
+
         ((IJavaScriptExecutor)navegador).ExecuteScript(
             "arguments[0].value = arguments[1];",
             Elemento("fecha"), fecha.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
