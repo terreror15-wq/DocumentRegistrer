@@ -1,4 +1,11 @@
-.vs/
 bin/
 obj/
+.vs/
+*.user
+*.suo
+TestResults/
+reportes/
+*.db
+*.db-shm
+*.db-wal
 *.bundle

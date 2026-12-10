@@ -1,0 +1,7 @@
+<RunSettings>
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <DOCUMENTOS_URL>http://localhost:51801</DOCUMENTOS_URL>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>
