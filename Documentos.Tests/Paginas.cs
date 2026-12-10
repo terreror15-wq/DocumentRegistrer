@@ -56,14 +56,17 @@ internal class Paginas(IWebDriver navegador, Uri urlBase, TimeSpan pausa)
     }
 
     public void ElegirTipo(string tipo)
+        => ElegirOpcion("tipo", tipo);
+
+    public void ElegirOpcion(string id, string opcion)
     {
-        new SelectElement(Elemento("tipo")).SelectByText(tipo);
+        new SelectElement(Elemento(id)).SelectByText(opcion);
         Pausar();
     }
 
     public void EscribirFecha(DateOnly fecha)
     {
-        // El valor HTML de un campo date usa ISO 8601 en cualquier región.
+       
         ((IJavaScriptExecutor)navegador).ExecuteScript(
             "arguments[0].value = arguments[1];",
             Elemento("fecha"), fecha.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
@@ -80,6 +83,13 @@ internal class Paginas(IWebDriver navegador, Uri urlBase, TimeSpan pausa)
     {
         Elemento("lista-documentos");
         return navegador.FindElements(By.CssSelector("tbody tr[id^='documento-']")).Count;
+    }
+
+    public string[] Titulos()
+    {
+        Elemento("lista-documentos");
+        return navegador.FindElements(By.CssSelector("tbody tr[id^='documento-'] td:first-child"))
+            .Select(celda => celda.Text).ToArray();
     }
 
     public IWebElement? Fila(string titulo)
