@@ -268,11 +268,138 @@ public class PruebasDocumentos
         Assert.That(pagina.Fila(titulo), Is.Null);
     }
 
-    private string Registrar(int largo = 42, int paginas = 12)
+    [Test]
+    public void HU06_CierraLaSesionYProtegeElFormulario()
     {
-        var titulo = TituloUnico(largo);
+        pagina.Ingresar();
         pagina.Pulsar("registrar");
-        pagina.Completar(titulo, "Informe", FechaBase, paginas);
+        pagina.Elemento("guardar");
+        pagina.Pulsar("cerrar-sesion");
+        Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
+
+        pagina.Abrir("Formulario");
+        Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
+    }
+
+    [Test]
+    public void HU07_CancelaElFormularioVacio()
+    {
+        pagina.Ingresar();
+        pagina.Pulsar("registrar");
+        pagina.Pulsar("cancelar");
+        Assert.That(pagina.Texto("lista-documentos"), Is.EqualTo("Documentos"));
+    }
+
+    [Test]
+    public void HU07_CancelaConDatosValidosSinGuardar()
+    {
+        pagina.Ingresar();
+        var titulo = TituloUnico();
+        pagina.Pulsar("registrar");
+        pagina.Completar(titulo, "Factura", FechaBase, 24);
+        pagina.Pulsar("cancelar");
+        pagina.Elemento("lista-documentos");
+
+        navegador!.Navigate().Refresh();
+        pagina.Buscar(titulo);
+        Assert.That(pagina.Fila(titulo), Is.Null);
+    }
+
+    [Test]
+    public void HU08_FiltraPorTipoYCombinaConLaBusqueda()
+    {
+        pagina.Ingresar();
+        var prefijo = TituloUnico();
+        var carta = Registrar(prefijo + " A", "Carta", FechaBase, 12);
+        var informe = Registrar(prefijo + " B", "Informe", FechaBase, 12);
+
+        pagina.ElegirOpcion("filtrar-tipo", "Carta");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Fila(carta), Is.Not.Null);
+        Assert.That(pagina.Fila(informe), Is.Null);
+
+        pagina.Buscar(prefijo);
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { carta }));
+
+        pagina.ElegirOpcion("filtrar-tipo", "Todos");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Elemento("buscar-titulo").GetDomProperty("value"), Is.EqualTo(prefijo));
+        Assert.That(pagina.Titulos(), Is.EquivalentTo(new[] { carta, informe }));
+
+        pagina.ElegirOpcion("filtrar-tipo", "Factura");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Texto("sin-documentos"), Is.EqualTo("No se encontraron documentos"));
+    }
+
+    [Test]
+    public void HU09_OrdenaPorFechaEnAmbosSentidosYConservaLosFiltros()
+    {
+        pagina.Ingresar();
+        var prefijo = TituloUnico();
+        var reciente = Registrar(prefijo + " R", "Contrato", new DateOnly(2021, 1, 1), 12);
+        var antiguo = Registrar(prefijo + " A", "Contrato", new DateOnly(2019, 12, 31), 12);
+        var intermedio = Registrar(prefijo + " I", "Contrato", FechaBase, 12);
+        Registrar(prefijo + " C", "Carta", FechaBase, 12);
+        Registrar(TituloUnico(), "Contrato", FechaBase, 12);
+
+        pagina.ElegirOpcion("filtrar-tipo", "Contrato");
+        pagina.Buscar(prefijo);
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { intermedio, antiguo, reciente }));
+
+        pagina.ElegirOpcion("orden-fecha", "Más recientes primero");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { reciente, intermedio, antiguo }));
+
+        pagina.ElegirOpcion("orden-fecha", "Más antiguos primero");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { antiguo, intermedio, reciente }));
+        Assert.That(pagina.Elemento("buscar-titulo").GetDomProperty("value"), Is.EqualTo(prefijo));
+        Assert.That(pagina.Elemento("filtrar-tipo").GetDomProperty("value"), Is.EqualTo("Contrato"));
+    }
+
+    [Test]
+    public void HU10_MuestraLosCuatroCamposDelDocumentoSeleccionadoYVuelve()
+    {
+        pagina.Ingresar();
+        var titulo = Registrar(TituloUnico(), "Factura", new DateOnly(2022, 3, 9), 37);
+        Registrar();
+        pagina.Accion("detalle", titulo);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(pagina.Texto("detalle-titulo"), Is.EqualTo(titulo));
+            Assert.That(pagina.Texto("detalle-tipo"), Is.EqualTo("Factura"));
+            Assert.That(pagina.Texto("detalle-fecha"), Is.EqualTo("09/03/2022"));
+            Assert.That(pagina.Texto("detalle-paginas"), Is.EqualTo("37"));
+        });
+
+        pagina.Pulsar("volver-lista");
+        Assert.That(pagina.Fila(titulo), Is.Not.Null);
+    }
+
+    [Test]
+    public void HU10_AvisaSiElIdentificadorNoExiste()
+    {
+        pagina.Ingresar();
+        pagina.Abrir("Detalle/-1");
+        Assert.That(pagina.Texto("aviso"), Is.EqualTo("El documento no existe."));
+        Assert.That(pagina.Texto("lista-documentos"), Is.EqualTo("Documentos"));
+    }
+
+    [Test]
+    public void HU10_ExigeIniciarSesionParaConsultarElDetalle()
+    {
+        pagina.Abrir("Detalle/1");
+        Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
+    }
+
+    private string Registrar(int largo = 42, int paginas = 12) =>
+        Registrar(TituloUnico(largo), "Informe", FechaBase, paginas);
+
+    private string Registrar(string titulo, string tipo, DateOnly fecha, int paginas)
+    {
+        pagina.Pulsar("registrar");
+        pagina.Completar(titulo, tipo, fecha, paginas);
         pagina.Pulsar("guardar");
         pagina.Elemento("lista-documentos");
         return titulo;

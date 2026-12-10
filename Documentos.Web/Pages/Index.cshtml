@@ -13,13 +13,33 @@
         <p id="aviso" class="aviso" role="status">@Model.Aviso</p>
     }
     <form method="get" class="busqueda" novalidate>
-        <label for="buscar-titulo">Buscar por título</label>
         <div>
-            <input asp-for="Buscar" id="buscar-titulo" type="search">
-            <button id="buscar">Buscar</button>
+            <div>
+                <label for="buscar-titulo">Buscar por título</label>
+                <input asp-for="Buscar" id="buscar-titulo" type="search">
+            </div>
+            <div>
+                <label for="filtrar-tipo">Tipo</label>
+                <select asp-for="Tipo" id="filtrar-tipo">
+                    <option value="">Todos</option>
+                    @foreach (var tipo in FormularioModel.Tipos)
+                    {
+                        <option value="@tipo">@tipo</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label for="orden-fecha">Orden por fecha</label>
+                <select asp-for="Orden" id="orden-fecha">
+                    <option value="">Predeterminado</option>
+                    <option value="recientes">Más recientes primero</option>
+                    <option value="antiguos">Más antiguos primero</option>
+                </select>
+            </div>
+            <button id="buscar" type="submit">Buscar</button>
             @if (!string.IsNullOrWhiteSpace(Model.Buscar))
             {
-                <a asp-page="/Index" id="limpiar-busqueda">Limpiar</a>
+                <a asp-page="/Index" asp-route-tipo="@Model.Tipo" asp-route-orden="@Model.Orden" id="limpiar-busqueda">Limpiar</a>
             }
         </div>
     </form>
@@ -43,6 +63,7 @@
                             <td>@documento.Fecha.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
                             <td>@documento.Paginas</td>
                             <td class="acciones">
+                                <a asp-page="/Detalle" asp-route-id="@documento.Id" id="detalle-@documento.Id">Ver detalle</a>
                                 <a asp-page="/Formulario" asp-route-id="@documento.Id" id="editar-@documento.Id">Editar</a>
                                 <a asp-page="/Eliminar" asp-route-id="@documento.Id" id="eliminar-@documento.Id">Eliminar</a>
                             </td>
