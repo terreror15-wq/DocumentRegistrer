@@ -331,6 +331,32 @@ public class PruebasDocumentos
         Assert.That(pagina.Texto("sin-documentos"), Is.EqualTo("No se encontraron documentos"));
     }
 
+    [Test]
+    public void HU09_OrdenaPorFechaEnAmbosSentidosYConservaLosFiltros()
+    {
+        pagina.Ingresar();
+        var prefijo = TituloUnico();
+        var reciente = Registrar(prefijo + " R", "Contrato", new DateOnly(2021, 1, 1), 12);
+        var antiguo = Registrar(prefijo + " A", "Contrato", new DateOnly(2019, 12, 31), 12);
+        var intermedio = Registrar(prefijo + " I", "Contrato", FechaBase, 12);
+        Registrar(prefijo + " C", "Carta", FechaBase, 12);
+        Registrar(TituloUnico(), "Contrato", FechaBase, 12);
+
+        pagina.ElegirOpcion("filtrar-tipo", "Contrato");
+        pagina.Buscar(prefijo);
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { intermedio, antiguo, reciente }));
+
+        pagina.ElegirOpcion("orden-fecha", "Más recientes primero");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { reciente, intermedio, antiguo }));
+
+        pagina.ElegirOpcion("orden-fecha", "Más antiguos primero");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { antiguo, intermedio, reciente }));
+        Assert.That(pagina.Elemento("buscar-titulo").GetDomProperty("value"), Is.EqualTo(prefijo));
+        Assert.That(pagina.Elemento("filtrar-tipo").GetDomProperty("value"), Is.EqualTo("Contrato"));
+    }
+
     private string Registrar(int largo = 42, int paginas = 12) =>
         Registrar(TituloUnico(largo), "Informe", FechaBase, paginas);
 

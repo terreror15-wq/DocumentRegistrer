@@ -28,10 +28,18 @@
                     }
                 </select>
             </div>
+            <div>
+                <label for="orden-fecha">Orden por fecha</label>
+                <select asp-for="Orden" id="orden-fecha">
+                    <option value="">Predeterminado</option>
+                    <option value="recientes">Más recientes primero</option>
+                    <option value="antiguos">Más antiguos primero</option>
+                </select>
+            </div>
             <button id="buscar" type="submit">Buscar</button>
             @if (!string.IsNullOrWhiteSpace(Model.Buscar))
             {
-                <a asp-page="/Index" asp-route-tipo="@Model.Tipo" id="limpiar-busqueda">Limpiar</a>
+                <a asp-page="/Index" asp-route-tipo="@Model.Tipo" asp-route-orden="@Model.Orden" id="limpiar-busqueda">Limpiar</a>
             }
         </div>
     </form>
