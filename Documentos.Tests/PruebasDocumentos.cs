@@ -281,6 +281,30 @@ public class PruebasDocumentos
         Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
     }
 
+    [Test]
+    public void HU07_CancelaElFormularioVacio()
+    {
+        pagina.Ingresar();
+        pagina.Pulsar("registrar");
+        pagina.Pulsar("cancelar");
+        Assert.That(pagina.Texto("lista-documentos"), Is.EqualTo("Documentos"));
+    }
+
+    [Test]
+    public void HU07_CancelaConDatosValidosSinGuardar()
+    {
+        pagina.Ingresar();
+        var titulo = TituloUnico();
+        pagina.Pulsar("registrar");
+        pagina.Completar(titulo, "Factura", FechaBase, 24);
+        pagina.Pulsar("cancelar");
+        pagina.Elemento("lista-documentos");
+
+        navegador!.Navigate().Refresh();
+        pagina.Buscar(titulo);
+        Assert.That(pagina.Fila(titulo), Is.Null);
+    }
+
     private string Registrar(int largo = 42, int paginas = 12) =>
         Registrar(TituloUnico(largo), "Informe", FechaBase, paginas);
 
