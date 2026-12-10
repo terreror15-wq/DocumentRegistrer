@@ -12,6 +12,9 @@ public class IndexModel(RegistroDb db) : PageModel
     [BindProperty(SupportsGet = true)]
     public string? Tipo { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string? Orden { get; set; }
+
     [TempData]
     public string? Aviso { get; set; }
 
@@ -27,6 +30,14 @@ public class IndexModel(RegistroDb db) : PageModel
         if (Tipo is not null && FormularioModel.Tipos.Contains(Tipo))
             consulta = consulta.Where(documento => documento.Tipo == Tipo);
 
-        Documentos = await consulta.OrderByDescending(documento => documento.Id).ToListAsync();
+        var ordenada = Orden switch
+        {
+            "recientes" => consulta.OrderByDescending(documento => documento.Fecha)
+                .ThenByDescending(documento => documento.Id),
+            "antiguos" => consulta.OrderBy(documento => documento.Fecha)
+                .ThenByDescending(documento => documento.Id),
+            _ => consulta.OrderByDescending(documento => documento.Id)
+        };
+        Documentos = await ordenada.ToListAsync();
     }
 }
