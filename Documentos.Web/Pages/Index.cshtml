@@ -13,13 +13,25 @@
         <p id="aviso" class="aviso" role="status">@Model.Aviso</p>
     }
     <form method="get" class="busqueda" novalidate>
-        <label for="buscar-titulo">Buscar por título</label>
         <div>
-            <input asp-for="Buscar" id="buscar-titulo" type="search">
-            <button id="buscar">Buscar</button>
+            <div>
+                <label for="buscar-titulo">Buscar por título</label>
+                <input asp-for="Buscar" id="buscar-titulo" type="search">
+            </div>
+            <div>
+                <label for="filtrar-tipo">Tipo</label>
+                <select asp-for="Tipo" id="filtrar-tipo">
+                    <option value="">Todos</option>
+                    @foreach (var tipo in FormularioModel.Tipos)
+                    {
+                        <option value="@tipo">@tipo</option>
+                    }
+                </select>
+            </div>
+            <button id="buscar" type="submit">Buscar</button>
             @if (!string.IsNullOrWhiteSpace(Model.Buscar))
             {
-                <a asp-page="/Index" id="limpiar-busqueda">Limpiar</a>
+                <a asp-page="/Index" asp-route-tipo="@Model.Tipo" id="limpiar-busqueda">Limpiar</a>
             }
         </div>
     </form>

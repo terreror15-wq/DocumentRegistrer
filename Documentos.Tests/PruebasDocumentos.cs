@@ -305,6 +305,32 @@ public class PruebasDocumentos
         Assert.That(pagina.Fila(titulo), Is.Null);
     }
 
+    [Test]
+    public void HU08_FiltraPorTipoYCombinaConLaBusqueda()
+    {
+        pagina.Ingresar();
+        var prefijo = TituloUnico();
+        var carta = Registrar(prefijo + " A", "Carta", FechaBase, 12);
+        var informe = Registrar(prefijo + " B", "Informe", FechaBase, 12);
+
+        pagina.ElegirOpcion("filtrar-tipo", "Carta");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Fila(carta), Is.Not.Null);
+        Assert.That(pagina.Fila(informe), Is.Null);
+
+        pagina.Buscar(prefijo);
+        Assert.That(pagina.Titulos(), Is.EqualTo(new[] { carta }));
+
+        pagina.ElegirOpcion("filtrar-tipo", "Todos");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Elemento("buscar-titulo").GetDomProperty("value"), Is.EqualTo(prefijo));
+        Assert.That(pagina.Titulos(), Is.EquivalentTo(new[] { carta, informe }));
+
+        pagina.ElegirOpcion("filtrar-tipo", "Factura");
+        pagina.Pulsar("buscar");
+        Assert.That(pagina.Texto("sin-documentos"), Is.EqualTo("No se encontraron documentos"));
+    }
+
     private string Registrar(int largo = 42, int paginas = 12) =>
         Registrar(TituloUnico(largo), "Informe", FechaBase, paginas);
 
