@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model DetalleModel
+@{
+    ViewData["Title"] = "Detalle del documento";
+}
+<section class="panel formulario">
+    <h1 id="detalle-documento">Detalle del documento</h1>
+    <dl>
+        <dt>Título</dt>
+        <dd id="detalle-titulo">@Model.Documento.Titulo</dd>
+        <dt>Tipo</dt>
+        <dd id="detalle-tipo">@Model.Documento.Tipo</dd>
+        <dt>Fecha</dt>
+        <dd id="detalle-fecha">@Model.Documento.Fecha.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</dd>
+        <dt>Número de páginas</dt>
+        <dd id="detalle-paginas">@Model.Documento.Paginas</dd>
+    </dl>
+    <a asp-page="/Index" id="volver-lista">Volver a la lista</a>
+</section>

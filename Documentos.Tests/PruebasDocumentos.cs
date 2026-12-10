@@ -357,6 +357,42 @@ public class PruebasDocumentos
         Assert.That(pagina.Elemento("filtrar-tipo").GetDomProperty("value"), Is.EqualTo("Contrato"));
     }
 
+    [Test]
+    public void HU10_MuestraLosCuatroCamposDelDocumentoSeleccionadoYVuelve()
+    {
+        pagina.Ingresar();
+        var titulo = Registrar(TituloUnico(), "Factura", new DateOnly(2022, 3, 9), 37);
+        Registrar();
+        pagina.Accion("detalle", titulo);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(pagina.Texto("detalle-titulo"), Is.EqualTo(titulo));
+            Assert.That(pagina.Texto("detalle-tipo"), Is.EqualTo("Factura"));
+            Assert.That(pagina.Texto("detalle-fecha"), Is.EqualTo("09/03/2022"));
+            Assert.That(pagina.Texto("detalle-paginas"), Is.EqualTo("37"));
+        });
+
+        pagina.Pulsar("volver-lista");
+        Assert.That(pagina.Fila(titulo), Is.Not.Null);
+    }
+
+    [Test]
+    public void HU10_AvisaSiElIdentificadorNoExiste()
+    {
+        pagina.Ingresar();
+        pagina.Abrir("Detalle/-1");
+        Assert.That(pagina.Texto("aviso"), Is.EqualTo("El documento no existe."));
+        Assert.That(pagina.Texto("lista-documentos"), Is.EqualTo("Documentos"));
+    }
+
+    [Test]
+    public void HU10_ExigeIniciarSesionParaConsultarElDetalle()
+    {
+        pagina.Abrir("Detalle/1");
+        Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
+    }
+
     private string Registrar(int largo = 42, int paginas = 12) =>
         Registrar(TituloUnico(largo), "Informe", FechaBase, paginas);
 

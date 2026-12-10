@@ -63,6 +63,7 @@
                             <td>@documento.Fecha.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
                             <td>@documento.Paginas</td>
                             <td class="acciones">
+                                <a asp-page="/Detalle" asp-route-id="@documento.Id" id="detalle-@documento.Id">Ver detalle</a>
                                 <a asp-page="/Formulario" asp-route-id="@documento.Id" id="editar-@documento.Id">Editar</a>
                                 <a asp-page="/Eliminar" asp-route-id="@documento.Id" id="eliminar-@documento.Id">Eliminar</a>
                             </td>
