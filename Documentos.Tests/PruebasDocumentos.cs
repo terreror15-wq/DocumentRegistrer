@@ -268,11 +268,26 @@ public class PruebasDocumentos
         Assert.That(pagina.Fila(titulo), Is.Null);
     }
 
-    private string Registrar(int largo = 42, int paginas = 12)
+    [Test]
+    public void HU06_CierraLaSesionYProtegeElFormulario()
     {
-        var titulo = TituloUnico(largo);
+        pagina.Ingresar();
         pagina.Pulsar("registrar");
-        pagina.Completar(titulo, "Informe", FechaBase, paginas);
+        pagina.Elemento("guardar");
+        pagina.Pulsar("cerrar-sesion");
+        Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
+
+        pagina.Abrir("Formulario");
+        Assert.That(pagina.Elemento("entrar").Displayed, Is.True);
+    }
+
+    private string Registrar(int largo = 42, int paginas = 12) =>
+        Registrar(TituloUnico(largo), "Informe", FechaBase, paginas);
+
+    private string Registrar(string titulo, string tipo, DateOnly fecha, int paginas)
+    {
+        pagina.Pulsar("registrar");
+        pagina.Completar(titulo, tipo, fecha, paginas);
         pagina.Pulsar("guardar");
         pagina.Elemento("lista-documentos");
         return titulo;
