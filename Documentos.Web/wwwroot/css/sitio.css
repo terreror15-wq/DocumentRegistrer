@@ -24,7 +24,8 @@ main { padding-block: 1.5rem; }
 .formulario { max-width: 34rem; margin-inline: auto; }
 .cabecera h1 { margin: 0; }
 .busqueda { margin-block: 1.25rem; }
-.busqueda input { flex: 1 1 12rem; max-width: 26rem; }
+.busqueda > div { align-items: end; }
+.busqueda > div > :first-child { flex: 1 1 12rem; max-width: 26rem; }
 label { display: block; font-weight: 600; margin-bottom: .25rem; }
 input, select, button, .boton {
     min-height: 2.6rem;
@@ -49,7 +50,8 @@ th { background: #F6F3EE; }
 td:first-child { min-width: 10rem; overflow-wrap: anywhere; }
 td:nth-child(3) { white-space: nowrap; }
 td.acciones { display: table-cell; white-space: nowrap; }
-td.acciones a + a { margin-left: .65rem; color: #8D4138; }
+td.acciones a + a { margin-left: .65rem; }
+td.acciones a:last-child { color: #8D4138; }
 @media (max-width: 480px) {
     .contenedor { width: calc(100% - 1rem); }
     main { padding-block: .75rem; }
